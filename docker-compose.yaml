@@ -1,0 +1,26 @@
+services:
+  llama:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    container_name: llama-server
+    restart: unless-stopped
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - ./models:/models
+
+    command: >
+      -m /models/${MODEL}
+      -c ${CONTEXT}
+      -t ${THREADS}
+      -b ${BATCH}
+      --host 0.0.0.0
+      --port ${PORT}
+      --mlock
+      --cont-batching
+      --flash-attn on
+      
+      -ngl ${GPU_LAYERS}
+
+    runtime: nvidia

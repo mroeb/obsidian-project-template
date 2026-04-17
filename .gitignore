@@ -1,0 +1,7 @@
+*.tmp
+*.swp
+
+*.gguf
+
+copilot/copilot-conversations/*
+copilot/memory/*
